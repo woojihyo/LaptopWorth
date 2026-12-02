@@ -23,12 +23,12 @@ R²는 예측 정확도 백분율이 아닙니다. Nested CV는 모델 선택 �
 
 ## 실행 준비
 
-저장소 복제만으로는 서비스를 바로 실행할 수 없습니다. 데이터, 모델, 추천 카탈로그, 불확실성 참고자료와 연구 결과는 권리 및 개인정보 보호를 위해 `.gitignore` 대상이며 저장소에 포함되지 않습니다. 권한이 확인된 CSV와 필요한 로컬 산출물을 먼저 준비해야 합니다.
+저장소 복제만으로는 서비스를 바로 실행할 수 없습니다. 데이터, 모델, 추천 카탈로그, 불확실성 참고자료와 연구 결과는 권리 및 개인정보 보호를 위해 `.gitignore` 대상이며 저장소에 포함되지 않습니다. 데이터 사용 권한을 확인하고 필요한 로컬 산출물을 준비해야 합니다. 2026-12-03 Windows clean-clone 검증에서는 기존 생성 절차로 서비스 자산을 준비한 뒤 `/api/predict`, `/api/value`, `/api/recommend`가 모두 HTTP 200을 반환하는 것을 확인했습니다. 준비 검사에서 네 서비스 기능의 자산은 준비된 것으로 표시됐지만, 학습 곡선·절제 분석·비지도 분석·독립 시험 평가 자료가 없어 연구 소개용 일부 집계 결과는 준비되지 않았습니다. 독립 시험 데이터는 열거나 평가하지 않았습니다. 실제 입력, 결과와 제한은 [docs/SETUP.md](docs/SETUP.md)를 확인하세요.
 
 프로젝트 루트에서 준비 상태를 읽기 전용으로 확인합니다.
 
 ```powershell
-python -B src\check_setup.py
+.\.venv\Scripts\python.exe -B src\check_setup.py
 ```
 
 필수 데이터와 산출물 준비 절차, 실제 파일 의존성 및 재현 순서는 [docs/SETUP.md](docs/SETUP.md)를 참고하세요. `check_setup.py`는 파일 존재 여부와 설치된 패키지 메타데이터만 확인하고, 데이터 내용은 읽지 않습니다.
@@ -36,14 +36,14 @@ python -B src\check_setup.py
 준비 상태가 모두 충족된 뒤 웹서비스를 실행합니다.
 
 ```powershell
-python app.py
+.\.venv\Scripts\python.exe app.py
 ```
 
 브라우저에서 `http://127.0.0.1:5000`으로 접속합니다. 서버는 loopback 주소에만 바인딩하며 디버그와 자동 reloader는 비활성화되어 있습니다.
 
 ## Python 환경
 
-현재 확인한 `.venv`는 Python 3.14.10과 [requirements.txt](requirements.txt)에 고정한 패키지 버전을 사용합니다. 이 환경 외의 Python 버전 및 조합은 검증되지 않았으며, 별도의 Python 지원 범위를 선언하지 않습니다. 이 프로젝트 준비 단계에서 clean clone이나 새 환경의 패키지 설치를 검증한 것은 아닙니다.
+2026-12-03에 공개 저장소를 별도 임시 폴더에 clone하고 Windows Python 3.14.10 가상환경에서 [requirements.txt](requirements.txt) 설치 및 세 핵심 API의 HTTP 요청을 검증했습니다. 이 버전 조합 외에는 검증하지 않았으며, 별도의 Python 지원 범위를 선언하지 않습니다. 기능 실행에는 패키지 외에도 로컬 데이터와 산출물이 필요합니다. 성공한 실행 절차와 아직 준비하지 않은 연구 소개 자료는 [docs/SETUP.md](docs/SETUP.md)에 구분해 기록했습니다.
 
 ## 데이터 출처와 한계
 
