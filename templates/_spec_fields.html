@@ -1,0 +1,88 @@
+<div class="spec-groups">
+  <section class="spec-group" aria-labelledby="{{ prefix }}-product-heading">
+    <h3 id="{{ prefix }}-product-heading">제품 정보</h3>
+    <div class="form-grid spec-grid">
+      <div class="field">
+        <label for="{{ prefix }}-brand">브랜드 <span class="required-mark">필수</span></label>
+        <select id="{{ prefix }}-brand" name="Brand" required aria-describedby="{{ prefix }}-form-status">
+          <option value="">브랜드 선택</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-model">제품군 <span class="required-mark">필수</span></label>
+        <select id="{{ prefix }}-model" name="Model" required aria-describedby="{{ prefix }}-form-status">
+          <option value="">제품군 선택</option>
+        </select>
+      </div>
+    </div>
+  </section>
+  <section class="spec-group" aria-labelledby="{{ prefix }}-hardware-heading">
+    <h3 id="{{ prefix }}-hardware-heading">하드웨어 사양</h3>
+    <div class="form-grid spec-grid">
+      <div class="field">
+        <label for="{{ prefix }}-cpu">CPU <span class="required-mark">필수</span></label>
+        <div class="combobox" data-combobox>
+          <input id="{{ prefix }}-cpu" name="CPU" maxlength="160" required autocomplete="off"
+                 role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+                 aria-expanded="false" aria-controls="{{ prefix }}-cpu-listbox"
+                 aria-describedby="{{ prefix }}-form-status">
+          <div class="combobox-popup" hidden>
+            <p class="combobox-count" id="{{ prefix }}-cpu-count" data-combobox-count role="status" aria-live="polite"></p>
+            <ul id="{{ prefix }}-cpu-listbox" role="listbox" aria-label="CPU 선택지"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-gpu">GPU <span class="required-mark">필수</span></label>
+        <div class="combobox" data-combobox>
+          <input id="{{ prefix }}-gpu" name="GPU" maxlength="160" required autocomplete="off"
+                 role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+                 aria-expanded="false" aria-controls="{{ prefix }}-gpu-listbox"
+                 aria-describedby="{{ prefix }}-form-status">
+          <div class="combobox-popup" hidden>
+            <p class="combobox-count" id="{{ prefix }}-gpu-count" data-combobox-count role="status" aria-live="polite"></p>
+            <ul id="{{ prefix }}-gpu-listbox" role="listbox" aria-label="GPU 선택지"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-ram">RAM (GB) <span class="required-mark">필수</span></label>
+        <input id="{{ prefix }}-ram" name="RAM" type="number" min="0.01" step="any" required inputmode="decimal" aria-describedby="{{ prefix }}-ram-hint {{ prefix }}-form-status">
+        <small id="{{ prefix }}-ram-hint" data-range="RAM"></small>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-storage">저장 용량 (GB) <span class="required-mark">필수</span></label>
+        <input id="{{ prefix }}-storage" name="Storage" type="number" min="0" step="any" required inputmode="decimal" aria-describedby="{{ prefix }}-storage-hint {{ prefix }}-form-status">
+        <small id="{{ prefix }}-storage-hint" data-range="Storage"></small>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-screen">화면 크기 (인치) <span class="required-mark">필수</span></label>
+        <input id="{{ prefix }}-screen" name="Screen" type="number" min="0.01" step="any" required inputmode="decimal" aria-describedby="{{ prefix }}-screen-hint {{ prefix }}-form-status">
+        <small id="{{ prefix }}-screen-hint" data-range="Screen"></small>
+      </div>
+    </div>
+  </section>
+  <section class="spec-group" aria-labelledby="{{ prefix }}-other-heading">
+    <h3 id="{{ prefix }}-other-heading">제품 상태 및 기타</h3>
+    <div class="form-grid spec-grid">
+      <div class="field">
+        <label for="{{ prefix }}-status">제품 상태 <span class="required-mark">필수</span></label>
+        <select id="{{ prefix }}-status" name="Status" required aria-describedby="{{ prefix }}-form-status">
+          <option value="">상태 선택</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-storage-type">저장장치 유형 <span class="required-mark">필수</span></label>
+        <select id="{{ prefix }}-storage-type" name="Storage type" required aria-describedby="{{ prefix }}-form-status">
+          <option value="">유형 선택</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="{{ prefix }}-touch">터치스크린 <span class="required-mark">필수</span></label>
+        <select id="{{ prefix }}-touch" name="Touch" required aria-describedby="{{ prefix }}-form-status">
+          <option value="">선택</option>
+        </select>
+      </div>
+    </div>
+  </section>
+</div>

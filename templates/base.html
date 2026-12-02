@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% block title %}LaptopWorth{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+  <script defer src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block page_scripts %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="/" aria-label="LaptopWorth 홈">LaptopWorth<span aria-hidden="true">.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">메뉴 열기</span>
+        <span aria-hidden="true">메뉴</span>
+      </button>
+      <nav id="primary-navigation" class="primary-navigation" aria-label="주요 메뉴">
+        <a href="/predict" {% if active_page == "predict" %}aria-current="page"{% endif %}>가격 예측</a>
+        <a href="/value" {% if active_page == "value" %}aria-current="page"{% endif %}>가격 분석</a>
+        <a href="/recommend" {% if active_page == "recommend" %}aria-current="page"{% endif %}>구매 추천</a>
+        <a href="/research" {% if active_page == "research" %}aria-current="page"{% endif %}>연구 소개</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">LaptopWorth</p>
+      <p>과거 공개 데이터 기반 연구입니다. 현재 판매 가격이나 실시간 재고가 아닙니다.</p>
+      <div class="footer-links">
+        <a href="/about">프로젝트 및 데이터 출처</a>
+        <a href="/research">연구 결과와 한계</a>
+      </div>
+      <small>* EUR 추정입니다. 원본 통화와 정확한 가격 관측 시점은 확인되지 않았으며, 환율 변환을 하지 않았습니다.</small>
+    </div>
+  </footer>
+</body>
+</html>

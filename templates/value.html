@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}가격 경쟁력 분석 — LaptopWorth{% endblock %}
+{% block page_scripts %}<script defer src="{{ url_for('static', filename='js/value.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="content-width page-intro">
+  <p class="eyebrow">02 / 가격 분석</p>
+  <h1>판매 가격을 참고 범위와 비교하기</h1>
+  <p>노트북 사양과 판매 가격을 입력하면 과거 데이터 기반 예상 가격과 비교해 볼 수 있어요.</p>
+</section>
+<section class="content-width split-layout">
+  <form id="value-form" class="panel form-panel" data-spec-form="value" novalidate>
+    <h2>노트북과 판매 가격</h2>
+    {% set prefix = "value" %}
+    {% include "_spec_fields.html" %}
+    <div class="field">
+      <label for="actual-price">판매 가격 (EUR 추정*) <span class="required-mark">필수</span></label>
+      <input id="actual-price" name="actual_price" type="number" min="0.01" step="any" required inputmode="decimal" aria-describedby="value-form-status">
+      <p class="field-help">환율 변환은 하지 않았으며 원본 통화와 가격 관측 시점은 확인되지 않았습니다.</p>
+    </div>
+    <button class="button button-primary button-wide" type="submit" disabled>가격 경쟁력 분석</button>
+    <button class="button button-secondary" type="button" data-retry-options hidden>선택지 다시 불러오기</button>
+    <p id="value-form-status" class="form-status" data-status role="status" aria-live="polite"></p>
+  </form>
+  <aside class="panel result-panel" aria-labelledby="value-result-title">
+    <p class="eyebrow">비교 결과</p>
+    <h2 id="value-result-title">가격을 비교해 보세요</h2>
+    <div id="value-result" aria-live="polite" aria-busy="false">
+      <p class="empty-state">사양과 판매 가격을 입력해 주세요.</p>
+    </div>
+  </aside>
+</section>
+<section class="content-width notice notice-neutral section-block">
+  참고 범위 안팎의 결과는 구매 판단을 돕는 정보이며, 제품의 품질이나 실제 게임 성능을 보장하지 않습니다.
+</section>
+{% endblock %}

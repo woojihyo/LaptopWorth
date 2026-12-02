@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}프로젝트 및 데이터 출처 — LaptopWorth{% endblock %}
+{% block content %}
+<section class="content-width page-intro">
+  <p class="eyebrow">프로젝트 안내</p>
+  <h1>LaptopWorth</h1>
+  <p>하드웨어 사양을 이용해 게이밍 노트북 가격을 연구하고 비교하는 Python 기반 프로젝트입니다.</p>
+</section>
+<section id="dataset" class="content-width prose section-block">
+  <h2>데이터 출처</h2>
+  <p><strong>Laptops Price Dataset</strong>, Juan Merino, Kaggle 공개일 2023-07-12.</p>
+  <ul>
+    <li><a href="https://www.kaggle.com/datasets/juanmerinobermejo/laptops-price-dataset" rel="noreferrer">Kaggle 데이터셋</a></li>
+    <li><a href="https://www.pccomponentes.com/" rel="noreferrer">PcComponentes (보고된 원본 수집처)</a></li>
+    <li><a href="https://raw.githubusercontent.com/alexeygrigorev/datasets/master/laptops.csv" rel="noreferrer">공개 CSV 배포본</a></li>
+    <li><a href="https://github.com/juanmerino89/laptops-data-cleaning" rel="noreferrer">수집 및 정리 관련 프로젝트</a></li>
+    <li><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noreferrer">외부 기록에 등록된 Apache License 2.0</a></li>
+  </ul>
+  <p>로컬 원본과 공개 배포 CSV의 SHA-256 동일성은 검증되지 않았습니다. 라이선스 적용 범위와 파생물 재배포 권한도 별도 확인이 필요합니다.</p>
+  <h2>가격과 연구 한계</h2>
+  <p>화면의 가격은 EUR 추정*으로 표시되지만 원본 통화는 확인되지 않았고 환율 변환도 하지 않았습니다. 정확한 가격 관측 시점은 미확인입니다. 따라서 현재 시장 가격, 실시간 재고 또는 판매처 링크를 뜻하지 않습니다.</p>
+  <p>예측 참고 범위는 경험적 OOF 절대잔차 분위수에 기반하며 보장된 신뢰구간이나 conformal prediction interval이 아닙니다. 추천 순위는 검증 OOF 결과와 사양 필터를 사용하며 실제 구매 효과를 보장하지 않습니다.</p>
+</section>
+{% endblock %}

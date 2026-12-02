@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}요청을 처리할 수 없습니다 — LaptopWorth{% endblock %}
+{% block content %}
+<section class="content-width error-page">
+  <p class="eyebrow">오류 {{ status }}</p>
+  <h1>요청을 처리할 수 없습니다.</h1>
+  <p>{{ message }}</p>
+  <a class="button button-primary" href="/">홈으로 돌아가기</a>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}LaptopWorth — 데이터로 알아보는 노트북 가치{% endblock %}
+{% block content %}
+<section class="hero content-width">
+  <p class="eyebrow">게이밍 노트북 데이터 연구</p>
+  <h1>좋은 노트북을,<br>더 합리적인 가격에.</h1>
+  <p class="hero-copy">데이터로 알아보는 게이밍 노트북의 가치.</p>
+  <p class="muted-copy">하드웨어 사양 기반 가격 예측과 관측 사례 비교를 제공합니다. 현재 판매 가격이나 구매 성능을 보장하지 않습니다.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="/predict">가격 예측하기</a>
+    <a class="button button-secondary" href="/recommend">사양으로 찾아보기</a>
+  </div>
+</section>
+
+<section class="content-width section-block" aria-labelledby="features-title">
+  <div class="section-heading">
+    <p class="eyebrow">세 가지 핵심 기능</p>
+    <h2 id="features-title">필요한 판단을 한곳에서</h2>
+  </div>
+  <div class="feature-grid">
+    <a class="feature-card" href="/predict">
+      <span class="feature-number">01</span>
+      <h3>가격 예측</h3>
+      <p>기존 앙상블 모델과 경험적 가격 참고 범위를 확인합니다.</p>
+      <span class="text-link">사양 입력하기 <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="feature-card" href="/value">
+      <span class="feature-number">02</span>
+      <h3>가격 경쟁력 분석</h3>
+      <p>입력한 판매 가격을 예측값 및 참고 범위와 비교합니다.</p>
+      <span class="text-link">가격 비교하기 <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="feature-card" href="/recommend">
+      <span class="feature-number">03</span>
+      <h3>맞춤형 구매 추천</h3>
+      <p>예산과 사양 조건에 맞는 데이터셋 관측 사례를 찾습니다.</p>
+      <span class="text-link">조건 설정하기 <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="content-width section-block research-strip" aria-labelledby="evidence-title">
+  <div class="section-heading">
+    <p class="eyebrow">검증된 기존 연구</p>
+    <h2 id="evidence-title">데이터와 평가를 투명하게</h2>
+  </div>
+  {% if cards %}
+  <div class="metric-grid">
+    <div class="metric-card"><span>독립 시험 R²</span><strong>{{ "%.4f"|format(cards.r2) }}</strong><small>가격 예측 정확도 백분율이 아닙니다.</small></div>
+    <div class="metric-card"><span>원본 관측 행</span><strong>{{ "{:,}".format(cards.source_rows) }}</strong><small>공개 데이터셋 전체 크기</small></div>
+    <div class="metric-card"><span>비교 알고리즘</span><strong>{{ cards.algorithm_count }}</strong><small>개발 데이터 교차검증</small></div>
+  </div>
+  <p class="fine-print">{{ cards.price_unit }} · {{ cards.observation_period }} · 환율 변환 없음. 평가 지표는 기존 집계 보고서에서 읽었습니다.</p>
+  {% else %}
+  <p class="notice notice-warning" role="status">기존 집계 연구 결과를 사용할 수 없어 연구 지표를 표시하지 않습니다. 서비스 입력과 추천은 별도 파일 검증 후 이용할 수 있습니다.</p>
+  {% endif %}
+  <p class="notice notice-neutral">2023년 공개 데이터 기반 연구입니다. 정확한 가격 관측 시점은 확인되지 않았으며 현재 시장 가격·실시간 재고를 제공하지 않습니다.</p>
+</section>
+{% endblock %}

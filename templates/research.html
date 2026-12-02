@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}연구 소개 — LaptopWorth{% endblock %}
+{% block page_scripts %}<script defer src="{{ url_for('static', filename='js/research.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="content-width page-intro">
+  <p class="eyebrow">연구 노트</p>
+  <h1>데이터에서 모델까지</h1>
+  <p>{{ bundle.evaluation_label }}</p>
+</section>
+<section class="content-width section-block">
+  <div class="metric-grid research-metrics">
+    <div class="metric-card"><span>데이터셋 관측 수</span><strong>{{ "{:,}".format(bundle.cards.source_rows) }}</strong><small>개발 {{ "{:,}".format(bundle.cards.development_rows) }} · 게이밍 개발 {{ "{:,}".format(bundle.cards.gaming_development_rows) }}</small></div>
+    <div class="metric-card"><span>독립 시험 R²</span><strong>{{ "%.4f"|format(bundle.cards.r2) }}</strong><small>정확도 백분율이 아닙니다.</small></div>
+    <div class="metric-card"><span>독립 시험 MAE</span><strong>{{ "%.1f"|format(bundle.cards.mae) }}</strong><small>{{ bundle.cards.price_unit }}</small></div>
+    <div class="metric-card"><span>독립 시험 RMSE</span><strong>{{ "%.1f"|format(bundle.cards.rmse) }}</strong><small>{{ bundle.cards.price_unit }}</small></div>
+    <div class="metric-card"><span>일반 CV R²</span><strong>{{ "%.4f"|format(bundle.cards.general_cv_r2) }}</strong><small>개발 데이터 GroupKFold</small></div>
+    <div class="metric-card"><span>Nested CV R²</span><strong>{{ "%.4f"|format(bundle.cards.nested_cv_r2) }}</strong><small>모델 선택 절차</small></div>
+  </div>
+  <p class="notice notice-warning">{{ bundle.limitation }}</p>
+</section>
+<section class="content-width section-block model-summary">
+  <div class="section-heading">
+    <p class="eyebrow">최종 예측 모델</p>
+    <h2>두 모델을 같은 비중으로 결합</h2>
+    <p>Ridge Regression (α={{ bundle.cards.ridge_alpha }})과 Gradient Boosting ({{ bundle.cards.boosting_estimators }}개 트리, 학습률 {{ bundle.cards.boosting_learning_rate }})을 50:50으로 앙상블합니다.</p>
+  </div>
+  <div class="panel feature-importance-summary">
+    <h3>주요 특성 중요도</h3>
+    <p class="fine-print">Permutation importance에 따른 R² 감소 평균입니다. 인과 효과나 개별 노트북의 설명값은 아닙니다.</p>
+    <ol>
+      {% for feature in bundle.top_features %}
+      <li><span>{{ feature.name }}</span><strong>{{ "%.4f"|format(feature.r2_decrease_mean) }}</strong></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+<section class="content-width section-block">
+  <div class="section-heading">
+    <p class="eyebrow">강의 3~9장 적용</p>
+    <h2>연구 과정과 집계 결과</h2>
+    <p>데이터 정리, 시각화, 회귀 분석, 오차 검토와 비지도 학습을 차례로 살펴봅니다.</p>
+  </div>
+  <div class="chart-controls" role="group" aria-label="연구 차트 필터">
+    <button class="filter-chip" type="button" data-chart-filter="all" aria-pressed="true">전체</button>
+    <button class="filter-chip" type="button" data-chart-filter="model" aria-pressed="false">모델</button>
+    <button class="filter-chip" type="button" data-chart-filter="evaluation" aria-pressed="false">평가와 특성</button>
+    <button class="filter-chip" type="button" data-chart-filter="unsupervised" aria-pressed="false">비지도 학습</button>
+  </div>
+  <div class="chart-grid">
+    {% for chart in bundle.charts %}
+    <article class="panel chart-card" data-topic="{% if loop.index <= 2 %}model{% elif loop.index <= 6 %}evaluation{% else %}unsupervised{% endif %}">
+      <h3>{{ chart.title }}</h3>
+      <div class="chart-frame">{{ chart.svg|safe }}</div>
+      <p class="chart-note">{{ chart.note }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="content-width section-block">
+  <h2>검증과 해석의 범위</h2>
+  <div class="three-column">
+    <div><h3>일반 교차검증</h3><p>개발 데이터의 외부 GroupKFold 성능을 비교합니다.</p></div>
+    <div><h3>Nested CV</h3><p>모델 선택 절차를 포함한 일반화 성능 추정입니다.</p></div>
+    <div><h3>독립 시험</h3><p>개발 과정에서 분리한 시험 자료로 얻은 기존 평가입니다. 이 페이지는 새 평가를 하지 않습니다.</p></div>
+  </div>
+  <p class="notice notice-neutral">K-Means, PCA, Isolation Forest는 탐색적 비지도 분석입니다. 군집은 실제 게임 성능 등급이 아니며 이상 탐지는 데이터 오류 판정이 아닙니다.</p>
+</section>
+{% endblock %}

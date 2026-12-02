@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}맞춤형 구매 추천 — LaptopWorth{% endblock %}
+{% block page_scripts %}<script defer src="{{ url_for('static', filename='js/recommend.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="content-width page-intro">
+  <p class="eyebrow">03 / 사양 기반 추천</p>
+  <h1>원하는 조건으로 관측 사례 찾기</h1>
+  <p>과거 데이터에 기록된 사례 중 조건에 맞는 사양을 찾아봅니다. 선택한 조건은 자동으로 완화하지 않습니다.</p>
+</section>
+<section class="content-width">
+  <form id="recommend-form" class="panel filter-panel">
+    <div class="section-heading compact-heading">
+      <h2>필수 예산과 선택 사양</h2>
+      <p><span class="required-mark">필수</span> 예산 외 항목은 선택 조건입니다.</p>
+    </div>
+    <div class="form-grid filter-grid">
+      <div class="field"><label for="max-budget">최대 예산 (EUR 추정*) <span class="required-mark">필수</span></label><input id="max-budget" name="max_budget" type="number" min="0.01" step="any" required aria-describedby="recommend-status"></div>
+      <div class="field"><label for="min-ram">최소 RAM (GB)</label><input id="min-ram" name="min_ram" type="number" min="0.01" step="any" aria-describedby="recommend-status"></div>
+      <div class="field"><label for="min-storage">최소 저장 용량 (GB)</label><input id="min-storage" name="min_storage" type="number" min="0" step="any" aria-describedby="recommend-status"></div>
+      <div class="field"><label for="screen-min">화면 크기 최소 (인치)</label><input id="screen-min" name="screen_min" type="number" min="0.01" step="any" aria-describedby="recommend-status"></div>
+      <div class="field"><label for="screen-max">화면 크기 최대 (인치)</label><input id="screen-max" name="screen_max" type="number" min="0.01" step="any" aria-describedby="recommend-status"></div>
+      <div class="field"><label for="filter-brand">브랜드</label><select id="filter-brand" name="brand" aria-describedby="recommend-status"><option value="">전체 브랜드</option></select></div>
+      <div class="field"><label for="filter-model">제품군</label><select id="filter-model" name="model" aria-describedby="recommend-status"><option value="">전체 제품군</option></select></div>
+      <div class="field"><label for="filter-cpu-model">CPU 모델</label><div class="combobox" data-combobox><input id="filter-cpu-model" name="cpu_model" autocomplete="off" placeholder="전체 CPU 모델" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="recommend-cpu-listbox" aria-describedby="recommend-status" data-select-only="true"><div class="combobox-popup" hidden><p class="combobox-count" id="recommend-cpu-count" data-combobox-count role="status" aria-live="polite"></p><ul id="recommend-cpu-listbox" role="listbox" aria-label="CPU 모델 선택지"></ul></div></div></div>
+      <div class="field"><label for="filter-cpu-family">CPU 계열</label><select id="filter-cpu-family" name="cpu_family" aria-describedby="recommend-status"><option value="">전체 CPU 계열</option></select></div>
+      <div class="field"><label for="filter-gpu-model">GPU 모델</label><div class="combobox" data-combobox><input id="filter-gpu-model" name="gpu_model" autocomplete="off" placeholder="전체 GPU 모델" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="recommend-gpu-listbox" aria-describedby="recommend-status" data-select-only="true"><div class="combobox-popup" hidden><p class="combobox-count" id="recommend-gpu-count" data-combobox-count role="status" aria-live="polite"></p><ul id="recommend-gpu-listbox" role="listbox" aria-label="GPU 모델 선택지"></ul></div></div></div>
+      <div class="field"><label for="filter-gpu-family">GPU 계열</label><select id="filter-gpu-family" name="gpu_family" aria-describedby="recommend-status"><option value="">전체 GPU 계열</option></select></div>
+      <div class="field"><label for="filter-status">제품 상태</label><select id="filter-status" name="status" aria-describedby="recommend-status"><option value="">전체 상태</option></select></div>
+      <div class="field"><label for="filter-storage-type">저장장치 유형</label><select id="filter-storage-type" name="storage_type" aria-describedby="recommend-status"><option value="">전체 유형</option></select></div>
+      <div class="field"><label for="filter-touch">터치스크린</label><select id="filter-touch" name="touch" aria-describedby="recommend-status"><option value="">전체</option></select></div>
+      <div class="field"><label for="sort-by">정렬</label><select id="sort-by" name="sort_by" aria-describedby="recommend-status"><option value="oof">과거 가격 비교 지표 높은 순</option><option value="price">관측 가격 낮은 순</option></select></div>
+    </div>
+    <div class="form-actions">
+      <button class="button button-primary" type="submit" disabled>조건에 맞는 사례 찾기</button>
+      <button class="button button-secondary" id="reset-filters" type="reset">필터 초기화</button>
+      <button class="button button-secondary" type="button" id="retry-recommend-options" hidden>선택지 다시 불러오기</button>
+    </div>
+    <p id="recommend-status" class="form-status" data-status role="status" aria-live="polite"></p>
+  </form>
+</section>
+<section class="content-width section-block" aria-labelledby="recommend-results-heading">
+  <div class="results-heading">
+    <div><p class="eyebrow">데이터셋 관측 사례</p><h2 id="recommend-results-heading">추천 결과</h2></div>
+    <p id="recommend-count" aria-live="polite">조건을 입력해 검색하세요.</p>
+  </div>
+  <p class="fine-print">가격은 EUR 추정*이며 환율 변환을 하지 않았습니다. 여기에 표시되는 사례는 과거 데이터에 기록된 것으로, 현재 판매 목록이 아닙니다.</p>
+  <div id="recommend-results" class="recommendation-grid" aria-live="polite"></div>
+  <button id="load-more" class="button button-secondary load-more" type="button" hidden>더 보기</button>
+</section>
+<aside class="compare-dock" id="compare-dock" hidden>
+  <span id="compare-selection-count">비교 대상 0개</span>
+  <a class="button button-primary" href="/compare">선택한 사양 비교</a>
+  <button class="button button-secondary" id="clear-comparison" type="button">선택 지우기</button>
+</aside>
+{% endblock %}

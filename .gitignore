@@ -1,0 +1,70 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+models/*.joblib
+.env
+.vscode/
+results/gaming_candidates.csv
+results/baseline_oof_predictions.csv
+results/*oof*.csv
+results/residual_*.csv
+results/final_test_predictions.csv
+
+# Virtual environments, Python bytecode, and editor state
+venv/
+**/__pycache__/
+*.pyo
+*.pyd
+*$py.class
+.idea/
+
+# Test and coverage caches
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local credentials and environment files
+.env.*
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.*
+**/secrets/
+
+# Temporary files and local logs
+*.tmp
+*.temp
+*.cache
+*.swp
+*.swo
+*~
+*.log
+logs/
+
+# Source and derived artifacts not cleared for redistribution
+/data/
+models/
+results/
+
+# Local experiment checkpoints and smoke-test artifacts
+**/.feature_importance_checkpoints/
+**/.overnight_checkpoints/
+**/.residual_analysis_checkpoints/
+**/bootstrap_checkpoints/
+**/.checkpoints/
+**/checkpoints/
+**/smoke_tests/
+**/*_smoke_test/
+
+# Operating-system metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

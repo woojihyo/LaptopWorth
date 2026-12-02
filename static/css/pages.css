@@ -1,0 +1,162 @@
+.hero {
+  background: none;
+}
+
+.hero .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.hero .muted-copy {
+  margin-top: 1.25rem;
+}
+
+.research-strip {
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.research-strip .metric-card {
+  background: #fff;
+}
+
+.result-panel {
+  min-height: 280px;
+}
+
+.prediction-range {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.range-track {
+  position: relative;
+  height: 0.65rem;
+  margin-block: 1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.range-svg {
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+
+.range-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--range-start);
+  width: var(--range-width);
+  border-radius: 999px;
+  background: #b8c8ed;
+}
+
+.range-marker {
+  position: absolute;
+  top: 50%;
+  left: var(--marker-position);
+  width: 0.9rem;
+  height: 0.9rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.range-description {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.status-pill.positive {
+  border-color: #a9d2bf;
+  background: #eff8f3;
+  color: #14583b;
+}
+
+.status-pill.negative {
+  border-color: #e5b7b2;
+  background: #fff3f1;
+  color: #852019;
+}
+
+.status-pill.neutral {
+  background: #f2f2f4;
+  color: #45454a;
+}
+
+.chart-card {
+  min-width: 0;
+}
+
+.chart-card[hidden] {
+  display: none;
+}
+
+.chart-note {
+  min-height: 3.2em;
+  margin-bottom: 0;
+}
+
+.recommend-results-note {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.price-highlight {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+}
+
+.result-action {
+  margin-top: 1rem;
+}
+
+.form-panel .currency-note {
+  margin-block: 0.8rem 0.2rem;
+}
+
+.value-result-title,
+.result-panel h2 {
+  word-break: keep-all;
+}
+
+@media (max-width: 767px) {
+  .result-panel {
+    min-height: auto;
+  }
+
+  .range-point-labels {
+    font-size: 0.68rem;
+  }
+
+  .chart-card h3 {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}가격 예측 — LaptopWorth{% endblock %}
+{% block page_scripts %}<script defer src="{{ url_for('static', filename='js/predict.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="content-width page-intro">
+  <p class="eyebrow">01 / 가격 예측</p>
+  <h1>사양으로 예상 가격 살펴보기</h1>
+  <p>노트북 사양을 입력하면 과거 데이터와 예측 모델을 바탕으로 예상 가격을 확인할 수 있어요.</p>
+</section>
+<section class="content-width split-layout">
+  <form id="predict-form" class="panel form-panel" data-spec-form="predict" novalidate>
+    <h2>노트북 사양</h2>
+    {% set prefix = "predict" %}
+    {% include "_spec_fields.html" %}
+    <details class="settings-details">
+      <summary>예상 가격 참고 범위 설정</summary>
+      <div class="settings-details-content">
+        <div class="field">
+          <label for="range-percentile">참고 범위 기준</label>
+          <select id="range-percentile" name="percentile" aria-describedby="predict-form-status">
+            <option value="80">80번째 백분위수</option>
+            <option value="90" selected>90번째 백분위수 (기본값)</option>
+            <option value="95">95번째 백분위수</option>
+          </select>
+        </div>
+        <p class="field-help">과거 검증에서 관찰된 예측 오차를 기준으로 범위를 선택합니다.</p>
+      </div>
+    </details>
+    <p class="field-help currency-note">가격은 EUR 추정*이며 환율 변환을 하지 않았습니다. 원본 통화와 정확한 가격 관측 시점은 확인되지 않았습니다.</p>
+    <button class="button button-primary button-wide" type="submit" disabled>가격 예측</button>
+    <button class="button button-secondary" type="button" data-retry-options hidden>선택지 다시 불러오기</button>
+    <p id="predict-form-status" class="form-status" data-status role="status" aria-live="polite"></p>
+  </form>
+  <aside class="panel result-panel" aria-labelledby="prediction-result-title">
+    <p class="eyebrow">결과</p>
+    <h2 id="prediction-result-title">예상 가격을 확인해 보세요</h2>
+    <div id="prediction-result" aria-live="polite" aria-busy="false">
+      <p class="empty-state">사양을 입력하고 예측을 요청해 주세요.</p>
+    </div>
+  </aside>
+</section>
+<section class="content-width notice notice-warning section-block">
+  이 결과는 과거 공개 데이터 기반의 참고 정보이며 현재 판매 가격이나 실제 거래가를 보장하지 않습니다.
+</section>
+{% endblock %}

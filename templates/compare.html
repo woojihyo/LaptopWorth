@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}제품 사양 비교 — LaptopWorth{% endblock %}
+{% block page_scripts %}<script defer src="{{ url_for('static', filename='js/compare.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="content-width page-intro">
+  <p class="eyebrow">사양 비교</p>
+  <h1>선택한 관측 사양 나란히 보기</h1>
+  <p>비교는 데이터에 기록된 특성과 가격에 한정됩니다. CPU/GPU 성능 순위는 제공하지 않습니다.</p>
+</section>
+<section class="content-width section-block">
+  <p class="fine-print">가격은 EUR 추정*이며 원본 통화와 정확한 관측 시점은 확인되지 않았습니다. 환율 변환을 하지 않았으며 현재 판매 가격이 아닙니다.</p>
+  <div id="compare-status" class="form-status" role="status" aria-live="polite">비교 항목을 불러오는 중입니다.</div>
+  <div id="compare-table-wrap" class="table-scroll" tabindex="0" aria-label="비교 표 가로 스크롤 영역"></div>
+  <a class="button button-secondary" href="/recommend">추천 결과로 돌아가기</a>
+</section>
+{% endblock %}
